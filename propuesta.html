@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f2ec">
+  <title>Propuesta</title>
+  <style>
+    :root { --paper:#f3f2ec; --ink:#17201d; --muted:#65706a; --line:#d9dbd2; --green:#c9f36a; } * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial, "Helvetica Neue", sans-serif; } a { color:inherit; } .wrap { width:min(1240px, calc(100% - 64px)); margin-inline:auto; }
+    .topbar { position:sticky; z-index:10; top:0; border-bottom:1px solid rgb(23 32 29 / 10%); background:rgb(243 242 236 / 94%); backdrop-filter:blur(16px); } .topbar-inner { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:32px; } .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; } .brand-mark { display:grid; width:36px; height:36px; place-items:center; border-radius:50%; background:var(--green); font-size:19px; font-weight:900; } .brand-name { font-size:17px; font-weight:850; letter-spacing:-.07em; } .brand-name span { color:var(--muted); font-weight:500; }
+    .menu-button { display:none; border:0; background:transparent; color:var(--ink); font-size:28px; cursor:pointer; } .nav { display:flex; align-items:center; gap:22px; } .nav a { font-size:13px; font-weight:650; text-decoration:none; } main { min-height:60vh; } .page-title { padding:48px 0 24px; } .page-title h1 { margin:0; font-family:Georgia, "Times New Roman", serif; font-size:clamp(42px, 7vw, 72px); } footer { border-top:1px solid var(--line); } .footer-inner { min-height:92px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font-size:13px; }
+    @media (max-width:900px) { .wrap { width:min(100% - 32px, 1240px); } .menu-button { display:block; } .nav { display:none; position:absolute; left:16px; right:16px; top:68px; flex-direction:column; align-items:flex-start; gap:0; padding:12px; border:1px solid var(--line); background:var(--paper); } .nav.is-open { display:flex; } .nav a { width:100%; padding:13px 8px; } .footer-inner { flex-direction:column; align-items:flex-start; justify-content:center; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="index.html" aria-label="ARGIA, inicio"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">ARGIA <span>/ instalación conectada</span></span></a><button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button><nav class="nav" id="menu-principal" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="nube.html">La nube</a><a href="partes.html">Partes</a><a href="instalacion-conectada.html">Instalación conectada</a><a href="tecnologias.html">Tecnologías</a><a href="propuesta.html">Propuesta</a></nav></div></header>
+  <main class="wrap"><div class="page-title"><h1>Propuesta</h1></div></main>
+  <footer><div class="wrap footer-inner"><span><strong>ARGIA</strong> Instalaciones Eléctricas S.L. · Bizkaia</span><span>Empresa ficticia con fines educativos · Instalación Conectada</span></div></footer>
+  <script>const botonMenu=document.querySelector(".menu-button");const menu=document.querySelector("#menu-principal");botonMenu.addEventListener("click",()=>{const abierto=botonMenu.getAttribute("aria-expanded")==="true";botonMenu.setAttribute("aria-expanded",String(!abierto));botonMenu.setAttribute("aria-label",abierto?"Abrir menú":"Cerrar menú");botonMenu.textContent=abierto?"☰":"×";menu.classList.toggle("is-open",!abierto);});</script>
+</body>
+</html>
