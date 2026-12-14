@@ -345,6 +345,109 @@
       line-height: 1.65;
     }
 
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .client-card {
+      display: flex;
+      min-height: 220px;
+      flex-direction: column;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: rgb(255 255 255 / 28%);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .client-card:hover {
+      transform: translateY(-4px);
+      border-color: #9baa8f;
+      background: #f8f8f2;
+    }
+
+    .client-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .client-number {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .client-monitoring {
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: #e8ebdf;
+      color: #42633e;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .client-monitoring.is-pilot {
+      background: var(--green);
+      color: var(--green-deep);
+    }
+
+    .client-card h3 {
+      margin: 0 0 7px;
+      font-size: 19px;
+      letter-spacing: -.04em;
+      line-height: 1.2;
+    }
+
+    .client-type {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .client-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 22px;
+    }
+
+    .client-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .client-detail-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .client-detail-value {
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .client-status {
+      min-height: 24px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .client-status.is-error { color: #a33d2b; }
+
     .connected {
       position: relative;
       overflow: hidden;
@@ -547,6 +650,7 @@
       .hero { min-height: auto; grid-template-columns: 1fr 1fr; gap: 0; padding-block: 74px; }
       .hero-art { margin-right: -45px; margin-left: -25px; }
       .services { grid-template-columns: repeat(2, 1fr); }
+      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .connected-layout { grid-template-columns: 1fr; gap: 35px; }
       .monitor { max-width: 650px; }
       .about-grid { gap: 40px; }
@@ -606,6 +710,10 @@
       .service-card p { font-size: 12px; }
       .service-icon { width: 35px; height: 35px; }
 
+      .client-card { min-height: 220px; padding: 17px; }
+      .client-card h3 { font-size: 16px; }
+      .client-details { grid-template-columns: 1fr; gap: 11px; }
+
       .connected-layout { gap: 27px; }
       .connected-copy > p { font-size: 14px; }
       .monitor { min-height: 285px; padding: 17px; }
@@ -627,6 +735,7 @@
       .wrap { width: calc(100% - 32px); }
       .brand-name { font-size: 15px; }
       .services { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: 1fr; }
       .service-card { min-height: 190px; }
       .service-card h3 { margin-top: 24px; }
     }
@@ -797,6 +906,18 @@
       </div>
     </section>
 
+    <section class="wrap section" id="clientes">
+      <div class="intro-row reveal">
+        <div>
+          <p class="section-label">A quién acompañamos</p>
+          <h2 class="section-heading">Nuestros <em>clientes.</em></h2>
+        </div>
+        <p>Trabajamos con instalaciones de distintos tamaños y sectores. En el piloto de Gorbeia ya monitorizamos datos eléctricos para ayudar a planificar el mantenimiento.</p>
+      </div>
+      <p class="client-status" id="estado-clientes" role="status" aria-live="polite">Cargando clientes…</p>
+      <div class="clients-grid" id="tarjetas-clientes" aria-live="polite"></div>
+    </section>
+
     <section class="connected section" id="conectado">
       <div class="wrap">
         <div class="connected-layout">
@@ -876,6 +997,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script>
     // Abre el menú del móvil y lo cierra al elegir una sección.
     const botonMenu = document.querySelector(".menu-button");
@@ -897,6 +1019,105 @@
         menu.classList.remove("is-open");
       });
     });
+
+    // Lee las fichas desde el CSV y crea una tarjeta por cada cliente.
+    const contenedorClientes = document.querySelector("#tarjetas-clientes");
+    const estadoClientes = document.querySelector("#estado-clientes");
+    const formatoPotencia = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
+
+    function crearElemento(etiqueta, clase, texto) {
+      const elemento = document.createElement(etiqueta);
+      elemento.className = clase;
+      elemento.textContent = texto;
+      return elemento;
+    }
+
+    function crearTarjetaCliente(cliente) {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "client-card";
+
+      const cabecera = crearElemento("div", "client-card-top", "");
+      cabecera.append(
+        crearElemento("span", "client-number", `Cliente ${cliente.id.padStart(2, "0")}`)
+      );
+      const etiquetaMonitorizacion = crearElemento(
+        "span",
+        `client-monitoring${cliente.servicio_monitorizacion.startsWith("Sí") ? " is-pilot" : ""}`,
+        cliente.servicio_monitorizacion.startsWith("Sí") ? "Piloto conectado" : "Sin monitorización"
+      );
+      cabecera.append(etiquetaMonitorizacion);
+
+      tarjeta.append(cabecera);
+      tarjeta.append(crearElemento("h3", "", cliente.cliente));
+      tarjeta.append(crearElemento("p", "client-type", cliente.tipo));
+
+      const detalles = crearElemento("div", "client-details", "");
+      const municipio = crearElemento("div", "client-detail", "");
+      municipio.append(crearElemento("span", "client-detail-label", "Municipio"));
+      municipio.append(crearElemento("span", "client-detail-value", cliente.municipio));
+
+      const potencia = crearElemento("div", "client-detail", "");
+      potencia.append(crearElemento("span", "client-detail-label", "Potencia contratada"));
+      potencia.append(crearElemento(
+        "span",
+        "client-detail-value",
+        `${formatoPotencia.format(Number(cliente.potencia_contratada_kw))} kW`
+      ));
+
+      detalles.append(municipio, potencia);
+      tarjeta.append(detalles);
+      return tarjeta;
+    }
+
+    if (!window.Papa) {
+      estadoClientes.textContent = "No se pudo cargar el lector CSV. Comprueba la conexión y vuelve a intentarlo.";
+      estadoClientes.classList.add("is-error");
+    } else {
+      Papa.parse("datos/clientes.csv", {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: (resultado) => {
+          const columnasNecesarias = [
+            "id",
+            "cliente",
+            "tipo",
+            "municipio",
+            "potencia_contratada_kw",
+            "servicio_monitorizacion"
+          ];
+          const campos = resultado.meta.fields || [];
+          const tieneColumnas = columnasNecesarias.every((columna) =>
+            campos.includes(columna)
+          );
+
+          if (resultado.errors.length > 0 || !tieneColumnas || resultado.data.length === 0) {
+            estadoClientes.textContent = "No se pudieron mostrar los clientes. Revisa el formato de datos/clientes.csv.";
+            estadoClientes.classList.add("is-error");
+            return;
+          }
+
+          const clientesValidos = resultado.data.every((cliente) =>
+            columnasNecesarias.every((columna) => cliente[columna]?.trim()) &&
+            Number.isFinite(Number(cliente.potencia_contratada_kw))
+          );
+
+          if (!clientesValidos) {
+            estadoClientes.textContent = "No se pudieron mostrar los clientes: hay datos vacíos o una potencia no válida en datos/clientes.csv.";
+            estadoClientes.classList.add("is-error");
+            return;
+          }
+
+          const tarjetas = resultado.data.map(crearTarjetaCliente);
+          contenedorClientes.replaceChildren(...tarjetas);
+          estadoClientes.textContent = `${tarjetas.length} clientes`;
+        },
+        error: () => {
+          estadoClientes.textContent = "No se pudo cargar datos/clientes.csv. Comprueba la conexión y vuelve a intentarlo.";
+          estadoClientes.classList.add("is-error");
+        }
+      });
+    }
 
     // Anima las secciones al entrar en pantalla; si no hay soporte, deja todo visible.
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
