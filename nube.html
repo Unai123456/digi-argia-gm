@@ -6,32 +6,129 @@
   <meta name="theme-color" content="#f3f2ec">
   <title>La nube en ARGIA</title>
   <style>
-    :root { --paper:#f3f2ec; --ink:#17201d; --muted:#65706a; --line:#d9dbd2; --green:#c9f36a; --orange:#e8895d; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial, "Helvetica Neue", sans-serif; }
-    a { color:inherit; }
-    .wrap { width:min(1240px, calc(100% - 64px)); margin-inline:auto; }
-    .topbar { position:sticky; z-index:10; top:0; border-bottom:1px solid rgb(23 32 29 / 10%); background:rgb(243 242 236 / 94%); backdrop-filter:blur(16px); }
-    .topbar-inner { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:32px; }
-    .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; }
-    .brand-mark { display:grid; width:36px; height:36px; place-items:center; border-radius:50%; background:var(--green); font-size:19px; font-weight:900; }
-    .brand-name { font-size:17px; font-weight:850; letter-spacing:-.07em; }
-    .brand-name span { color:var(--muted); font-weight:500; }
-    .menu-button { display:none; border:0; background:transparent; color:var(--ink); font-size:28px; cursor:pointer; }
-    .nav { display:flex; align-items:center; gap:22px; }
-    .nav a { font-size:13px; font-weight:650; text-decoration:none; }
-    main { min-height:60vh; }
-    .page-title { padding:48px 0 24px; }
-    .page-title h1 { margin:0; font-family:Georgia, "Times New Roman", serif; font-size:clamp(42px, 7vw, 72px); }
-    footer { border-top:1px solid var(--line); }
-    .footer-inner { min-height:92px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font-size:13px; }
+    :root {
+      color-scheme: light;
+      --paper: #f3f2ec;
+      --ink: #17201d;
+      --muted: #65706a;
+      --line: #d9dbd2;
+      --green: #c9f36a;
+      --green-deep: #203a2c;
+      --orange: #e8895d;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, "Helvetica Neue", sans-serif; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgb(23 32 29 / 10%); background: rgb(243 242 236 / 94%); backdrop-filter: blur(16px); }
+    .topbar-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--green); font-size: 19px; font-weight: 900; }
+    .brand-name { font-size: 17px; font-weight: 850; letter-spacing: -.07em; }
+    .brand-name span { color: var(--muted); font-weight: 500; }
+    .menu-button { display: none; border: 0; background: transparent; color: var(--ink); font-size: 28px; cursor: pointer; }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a { font-size: 13px; font-weight: 650; text-decoration: none; }
+    .nav a:hover { color: #527a32; }
+
+    main { padding-bottom: 92px; }
+    .page-title { padding: 66px 0 70px; border-bottom: 1px solid var(--line); }
+    .eyebrow, .section-label { margin: 0 0 20px; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .page-title h1 { max-width: 800px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 8vw, 88px); letter-spacing: -.065em; line-height: .98; }
+    .page-title > p:last-child { max-width: 690px; margin: 24px 0 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .content-section { padding-top: 78px; }
+    .section-heading { max-width: 760px; margin: 0 0 18px; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.06em; line-height: 1.08; }
+    .section-intro { max-width: 720px; margin: 0 0 30px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+    .cloud-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 42px; }
+    .cloud-copy p { margin: 0 0 17px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .cloud-copy strong { color: var(--ink); }
+    .cloud-diagram { margin: 0; padding: 25px; border: 1px solid var(--line); border-radius: 8px; background: #e9ebe3; }
+    .cloud-diagram figcaption { margin-bottom: 20px; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .diagram-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; }
+    .diagram-node { min-height: 126px; display: flex; flex-direction: column; justify-content: center; padding: 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); text-align: center; }
+    .diagram-node strong { margin-bottom: 8px; font-size: 14px; }
+    .diagram-node span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .diagram-node.is-cloud { border-color: var(--green-deep); background: var(--green-deep); color: #f4f4e9; }
+    .diagram-node.is-cloud span { color: #d6dfd0; }
+    .diagram-arrow { color: var(--green-deep); font-size: 22px; font-weight: 800; }
+    .diagram-caption { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .analogy { display: grid; grid-template-columns: auto 1fr; gap: 15px; align-items: start; margin-top: 24px; padding: 20px; border-left: 4px solid var(--green); background: #e9ebe3; }
+    .analogy-mark { font-size: 22px; }
+    .analogy p { margin: 0; font-size: 14px; line-height: 1.7; }
+
+    .models-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .model-card { min-height: 230px; padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: rgb(255 255 255 / 28%); }
+    .model-code { display: inline-block; margin-bottom: 24px; padding: 7px 10px; border-radius: 18px; background: var(--green); color: var(--green-deep); font-size: 12px; font-weight: 850; letter-spacing: .05em; }
+    .model-card h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.04em; }
+    .model-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .model-example { display: block; margin-top: 14px; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.6; }
+
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: rgb(255 255 255 / 30%); }
+    .services-table { width: 100%; min-width: 930px; border-collapse: collapse; text-align: left; }
+    .services-table caption { padding: 16px 18px; color: var(--muted); font-size: 13px; text-align: left; }
+    .services-table th, .services-table td { padding: 15px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+    .services-table th { background: #e9ebe3; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .services-table td { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .services-table td:first-child { min-width: 142px; color: var(--ink); font-weight: 750; }
+    .services-table td:nth-child(3) { min-width: 85px; }
+    .services-table td:nth-child(4) { min-width: 195px; }
+    .model-badge { display: inline-block; padding: 5px 8px; border-radius: 16px; background: var(--green-deep); color: #f4f4e9; font-size: 11px; font-weight: 800; }
+    .table-hint { display: none; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pros-cons-panel { padding: 26px; border: 1px solid var(--line); border-radius: 6px; background: rgb(255 255 255 / 28%); }
+    .pros-cons-panel h3 { margin: 0 0 19px; font-size: 21px; letter-spacing: -.04em; }
+    .pros-cons-panel ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .pros-cons-panel li { display: grid; grid-template-columns: 26px 1fr; gap: 11px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .pros-cons-panel li strong { color: var(--ink); }
+    .list-mark { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--green); color: var(--green-deep); font-size: 13px; font-weight: 900; }
+    .pros-cons-panel.is-risk .list-mark { background: #f2d5c9; color: #803e2c; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 13px; }
+
     @media (max-width:900px) {
-      .wrap { width:min(100% - 32px, 1240px); }
-      .menu-button { display:block; }
-      .nav { display:none; position:absolute; left:16px; right:16px; top:68px; flex-direction:column; align-items:flex-start; gap:0; padding:12px; border:1px solid var(--line); background:var(--paper); }
-      .nav.is-open { display:flex; }
-      .nav a { width:100%; padding:13px 8px; }
-      .footer-inner { flex-direction:column; align-items:flex-start; justify-content:center; }
+      .cloud-grid { grid-template-columns: 1fr; gap: 25px; }
+      .nav { gap: 13px; }
+      .nav a { font-size: 12px; }
+      .diagram-node { min-height: 115px; padding: 12px; }
+      .diagram-flow { gap: 7px; }
+      .models-grid { grid-template-columns: 1fr 1fr; }
+      .model-card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width:650px) {
+      .wrap { width: min(100% - 40px, 500px); }
+      .topbar-inner { min-height: 68px; }
+      .menu-button { display: grid; place-items: center; }
+      .nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav.is-open { display: flex; flex-direction: column; }
+      .nav a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+      main { padding-bottom: 60px; }
+      .page-title { padding: 48px 0 46px; }
+      .page-title > p:last-child { font-size: 15px; }
+      .content-section { padding-top: 60px; }
+      .cloud-diagram { padding: 16px; }
+      .diagram-flow { grid-template-columns: 1fr; gap: 7px; }
+      .diagram-node { min-height: auto; padding: 16px; }
+      .diagram-arrow { transform: rotate(90deg); text-align: center; }
+      .models-grid, .pros-cons { grid-template-columns: 1fr; }
+      .model-card:last-child { grid-column: auto; }
+      .model-card { min-height: auto; }
+      .table-hint { display: block; }
+      .footer-inner { min-height: 90px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 7px; }
+    }
+
+    @media (max-width:370px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand-name { font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -54,7 +151,168 @@
     </div>
   </header>
   <main class="wrap">
-    <div class="page-title"><h1>La nube en ARGIA</h1></div>
+    <header class="page-title">
+      <p class="eyebrow">Datos · Servicios digitales · Mantenimiento</p>
+      <h1>La nube en ARGIA</h1>
+      <p>La nube nos permite guardar información y usar programas por Internet, sin tener que instalar y mantener todos los servidores en nuestra oficina.</p>
+    </header>
+
+    <section class="content-section" aria-labelledby="que-es-la-nube">
+      <p class="section-label">Una idea sencilla</p>
+      <h2 class="section-heading" id="que-es-la-nube">¿Qué es la nube?</h2>
+      <div class="cloud-grid">
+        <div class="cloud-copy">
+          <p>La nube son ordenadores y programas de un proveedor, conectados a Internet. ARGIA puede guardar allí partes de trabajo y lecturas eléctricas, y consultarlos desde la oficina o desde una visita al cliente.</p>
+          <p>Los datos no flotan por el aire: se guardan en <strong>centros de datos</strong>, que son edificios con muchos servidores. Internet permite enviar y consultar la información.</p>
+        </div>
+        <figure class="cloud-diagram" aria-label="Esquema de ARGIA enviando datos por Internet a la nube y consultándolos desde sus dispositivos">
+          <figcaption>El recorrido de los datos</figcaption>
+          <div class="diagram-flow">
+            <div class="diagram-node">
+              <strong>ARGIA</strong>
+              <span>Analizador y partes de intervención</span>
+            </div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-node is-cloud">
+              <strong>Internet · Nube</strong>
+              <span>Servidores guardan y procesan los datos</span>
+            </div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-node">
+              <strong>Personas autorizadas</strong>
+              <span>Oficina, técnicos y clientes</span>
+            </div>
+          </div>
+          <p class="diagram-caption">Cada persona necesita conexión a Internet y permiso para consultar la información.</p>
+        </figure>
+      </div>
+      <aside class="analogy">
+        <span class="analogy-mark" aria-hidden="true">⚡</span>
+        <p><strong>Como la red eléctrica:</strong> ARGIA no necesita tener una central eléctrica en sus instalaciones para usar electricidad. De forma parecida, puede utilizar servidores de un proveedor en vez de comprar y mantener un centro de datos propio.</p>
+      </aside>
+    </section>
+
+    <section class="content-section" aria-labelledby="modelos-cloud">
+      <p class="section-label">Tres formas de contratar</p>
+      <h2 class="section-heading" id="modelos-cloud">IaaS, PaaS y SaaS</h2>
+      <p class="section-intro">Cambian las tareas que quedan a cargo del proveedor y las que debe hacer ARGIA. Es parecido a elegir cuánto de una instalación eléctrica queremos que venga preparado.</p>
+      <div class="models-grid">
+        <article class="model-card">
+          <span class="model-code">IaaS</span>
+          <h3>Infraestructura</h3>
+          <p>El proveedor alquila servidores, almacenamiento y red. ARGIA instala y administra sus sistemas encima.</p>
+          <span class="model-example">Ejemplo eléctrico: alquilar un local vacío y montar dentro el cuadro y la instalación.</span>
+        </article>
+        <article class="model-card">
+          <span class="model-code">PaaS</span>
+          <h3>Plataforma</h3>
+          <p>El proveedor mantiene la base preparada para ejecutar una aplicación. ARGIA se ocupa de su propia web o código.</p>
+          <span class="model-example">Ejemplo eléctrico: recibir un cuadro preparado y conectar los circuitos del proyecto.</span>
+        </article>
+        <article class="model-card">
+          <span class="model-code">SaaS</span>
+          <h3>Software listo</h3>
+          <p>Se usa un programa terminado por Internet. El proveedor mantiene la aplicación y ARGIA la utiliza.</p>
+          <span class="model-example">Ejemplo eléctrico: usar un equipo ya instalado, como encender la luz con un interruptor.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="servicios-proyecto">
+      <p class="section-label">Herramientas de este proyecto</p>
+      <h2 class="section-heading" id="servicios-proyecto">Servicios que usamos</h2>
+      <p class="section-intro">El precio puede depender del plan, del uso y del contrato. Por eso se indica cuando hay límites o cuando ARGIA debe confirmarlo con el proveedor.</p>
+      <div class="table-scroll" role="region" aria-label="Tabla de servicios en la nube; se puede desplazar horizontalmente en pantallas pequeñas" tabindex="0">
+        <table class="services-table">
+          <caption>Para qué sirve cada servicio, su modelo y el efecto de una interrupción.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Servicio</th>
+              <th scope="col">Uso en el proyecto</th>
+              <th scope="col">Modelo</th>
+              <th scope="col">Coste</th>
+              <th scope="col">Si deja de funcionar…</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub</td>
+              <td>Guardar el código y el historial de cambios de la web.</td>
+              <td><span class="model-badge">SaaS</span></td>
+              <td>Gratis para este repositorio público; hay planes de pago opcionales.</td>
+              <td>No podríamos acceder al repositorio ni colaborar desde GitHub; una copia local seguiría disponible.</td>
+            </tr>
+            <tr>
+              <td>GitHub Pages</td>
+              <td>Publicar la web estática para verla en Internet.</td>
+              <td><span class="model-badge">PaaS</span></td>
+              <td>Sin coste adicional para esta web; sujeto a las condiciones del plan de GitHub.</td>
+              <td>La web dejaría de estar accesible desde su dirección pública, aunque el código seguiría guardado.</td>
+            </tr>
+            <tr>
+              <td>Codespaces</td>
+              <td>Preparar un entorno de trabajo en el navegador para editar el proyecto.</td>
+              <td><span class="model-badge">PaaS</span></td>
+              <td>Puede tener cuota incluida y cobrar el uso que la supere, según el plan.</td>
+              <td>No podríamos usar el entorno de desarrollo en la nube; podríamos trabajar en un equipo local configurado.</td>
+            </tr>
+            <tr>
+              <td>Copilot</td>
+              <td>Ayudar a escribir y entender código durante el desarrollo.</td>
+              <td><span class="model-badge">SaaS</span></td>
+              <td>Depende del plan; puede haber opciones gratuitas y de pago.</td>
+              <td>Dejarían de aparecer sus sugerencias; podríamos seguir programando y consultando la documentación.</td>
+            </tr>
+            <tr>
+              <td>Google Forms</td>
+              <td>Recoger los partes de intervención enviados por los técnicos.</td>
+              <td><span class="model-badge">SaaS</span></td>
+              <td>Disponible sin coste con una cuenta personal; algunas opciones de Workspace son de pago.</td>
+              <td>Los técnicos no podrían enviar partes por el formulario; haría falta un procedimiento temporal alternativo.</td>
+            </tr>
+            <tr>
+              <td>Google Sheets</td>
+              <td>Consultar y organizar las respuestas de los partes.</td>
+              <td><span class="model-badge">SaaS</span></td>
+              <td>Disponible sin coste con una cuenta personal; algunas opciones de Workspace son de pago.</td>
+              <td>La oficina no podría consultar la hoja en línea; conviene conservar copias de seguridad autorizadas.</td>
+            </tr>
+            <tr>
+              <td>Plataforma del analizador</td>
+              <td>Recibir y consultar las lecturas de los cuadros conectados.</td>
+              <td><span class="model-badge">SaaS</span></td>
+              <td>Depende del proveedor y del contrato del analizador; ARGIA debe confirmarlo.</td>
+              <td>No podríamos ver las lecturas a distancia; el almacenamiento local dependería del equipo instalado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">Desliza la tabla hacia los lados para leer todas las columnas.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="balance-nube">
+      <p class="section-label">Qué gana ARGIA y qué debe vigilar</p>
+      <h2 class="section-heading" id="balance-nube">La nube: ventajas y límites</h2>
+      <p class="section-intro">La nube ayuda a trabajar con datos de varios clientes, pero no elimina los riesgos ni sustituye una buena organización.</p>
+      <div class="pros-cons">
+        <article class="pros-cons-panel">
+          <h3>3 ventajas para ARGIA</h3>
+          <ul>
+            <li><span class="list-mark" aria-hidden="true">+</span><span><strong>Acceso desde distintos lugares.</strong> La oficina puede revisar un parte enviado desde la furgoneta sin esperar a que vuelva el papel.</span></li>
+            <li><span class="list-mark" aria-hidden="true">+</span><span><strong>Menos servidores propios.</strong> ARGIA puede empezar sin comprar y mantener un centro de datos en su oficina.</span></li>
+            <li><span class="list-mark" aria-hidden="true">+</span><span><strong>Más fácil compartir información.</strong> Los datos del analizador y los partes pueden consultarse para planificar revisiones, con los permisos adecuados.</span></li>
+          </ul>
+        </article>
+        <article class="pros-cons-panel is-risk">
+          <h3>3 inconvenientes para ARGIA</h3>
+          <ul>
+            <li><span class="list-mark" aria-hidden="true">!</span><span><strong>Dependencia de Internet.</strong> Si falla la conexión en el cliente, puede no enviarse una lectura o un parte en ese momento.</span></li>
+            <li><span class="list-mark" aria-hidden="true">!</span><span><strong>Dependencia del proveedor.</strong> Si el servicio se interrumpe o cambia sus condiciones, ARGIA puede perder temporalmente el acceso o tener que migrar.</span></li>
+            <li><span class="list-mark" aria-hidden="true">!</span><span><strong>Hay que proteger los datos.</strong> ARGIA debe controlar quién accede, hacer copias y revisar dónde y cómo se guardan los datos de sus clientes.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
